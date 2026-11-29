@@ -75,3 +75,8 @@ nav{grid-template-columns:repeat(4,minmax(0,1fr));padding:6px 5px calc(6px + env
 
 /* V1.8.6 */
 .recent-sales .quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.recent-sales .quick button{white-space:normal;overflow-wrap:anywhere;max-width:100%;min-height:44px}
+
+/* V1.9: keep familiar navigation and accessible wrapping */
+.shop-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}.shop-tabs .btn{flex:1 1 110px;white-space:normal;overflow-wrap:anywhere;min-height:44px}.wallet19{margin-top:14px;display:grid;gap:10px}.wallet-balance{font-size:1.8rem;font-weight:750;overflow-wrap:anywhere}.reuse-row{display:flex;align-items:center;gap:12px;min-height:52px}.reuse-row span{flex:1;min-width:0;overflow-wrap:anywhere}.reuse-row small{display:block}.reuse-row input{width:24px;height:24px;flex:none}.wallet19 .summaryrow{flex-wrap:wrap}.wallet19 .summaryrow strong{overflow-wrap:anywhere}.stock-photo img{object-fit:contain}.stock-tile{min-width:0}.stock-tile strong{overflow-wrap:anywhere}
+
+.wallet-short{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;text-align:left;color:inherit;font:inherit;min-height:48px}.wallet-short small{display:block}.wallet-short strong{overflow-wrap:anywhere}

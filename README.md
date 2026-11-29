@@ -1,59 +1,24 @@
-# MomShop V1.8.2 — Bug Fix
+# MomShop V1.9.0 — Two shops & central wallet
 
-แก้ click handler ของปุ่มจัดการหมวดหมู่และขายหลายสินค้า / ขายเหมา: ตรวจว่ามี data attribute แทนการตรวจค่าที่เป็นสตริงว่าง ไม่เปลี่ยนฐานข้อมูลเดิม อัปเดต cache เป็น v182 สำรองข้อมูลก่อนแทนไฟล์บน GitHub แล้วกดรีเฟรช
+Static HTML/CSS/Vanilla JS, local IndexedDB, no new CDN or backend. Four original tabs, PWA, sound, themes, sales (including non-stock and continuous sale) remain.
 
-# MomShop V1.8.1 — Inventory & Sales
+## Upgrade
+1. On V1.8.6, export a JSON backup and keep it safely outside the phone.
+2. Replace all nine files in the same GitHub Pages repository (same URL), then refresh while online. Verify version 1.9.0 under Settings.
+3. The existing `momshop-v1` database is preserved. Its `state/main` value migrates to schema 3: one main shop (all old products, entries, stock movements and categories), no wallet until you initialize it. The second shop is optional. This is an envelope format change, not an IndexedDB version change.
+4. Verify old stock, daily sales and reports. Backups now include both shops and wallet in version 3. V1.9 accepts old version 1/2 and new version 3 backups; restoring replaces all data. Do not downgrade to an older app against the migrated database; if necessary restore a pre-upgrade backup on the old version in a clean test profile. Old backups omit subsequent transactions.
 
-อัปเกรดจาก V1.7: สำรอง JSON ก่อน แล้วแทนไฟล์ทั้ง 8 ไฟล์บน GitHub Pages repository เดิม ใช้ URL และ browser เดิม เปิดออนไลน์ให้ service worker อัปเดต แล้วปิดเปิดอีกครั้ง อย่าล้างข้อมูลเว็บไซต์
+## Shops
+- Use the two buttons below the header; add one shop only. New shop starts empty. Rename the active shop from Settings.
+- Inventory, purchases, sales, expenses, stock history and date reports are separate. Share and CSV use the active shop. JSON backup covers everything. No shop deletion or stock transfer in this release.
+- In Inventory, choose “ใช้สินค้าเดิมจากอีกร้าน”, select one or more existing items. The same ID and model fields (name, category, image, normal selling price) are reused and changes propagate between copies. Each shop has its own quantity, average cost, warning threshold and stock history. Reused items start at zero; use receive stock to record purchases. Model fields remain duplicated in storage to minimize changes to existing logic; this is not physical database normalization.
 
-## วิธีใช้
-- คลังสินค้า: เพิ่มชื่อ รูป หมวดหมู่ ราคาปกติ ยอดยกมา และทุนถ้าทราบ สินค้าเดิมต้องตั้งยอดจริงก่อนขาย ไม่หักยอดขายในอดีตซ้ำ
-- เติมสต๊อก: กรอกจำนวนและราคารวมหรือราคาต่อชิ้น แต่ละครั้งราคาเปลี่ยนได้ เลือกบันทึกเงินจ่ายเมื่อจ่ายจริง ทุนเฉลี่ยคำนวณจากของที่เหลือและของที่เติม หากไม่ทราบทุนระบบไม่แสดงกำไรเป็นตัวเลขครบถ้วน
-- ขาย: เลือกสินค้า จำนวน ราคาต่อชิ้นหรือราคาเหมา ขายหลายสินค้าจากปุ่มขายหลายสินค้า หักคลังอัตโนมัติ ไม่ให้ติดลบ
-- ลบจากรายการโดยตรง คืนสินค้าเมื่อยกเลิกยอดขายที่เชื่อมคลัง ประวัติเดิมไม่คืนสต๊อกเพราะเกิดก่อนตั้งยอด
-- แก้จำนวนหรือชนิดสินค้า: คืนสินค้าด้วยต้นทุนเดิมก่อนบันทึกใหม่ด้วยทุนเฉลี่ยปัจจุบัน การแก้เฉพาะราคาคงต้นทุนเดิมไว้ ไม่คำนวณย้อนหลังทุก movement
-- ตรวจนับ / เสียหาย: เปิดประวัติสินค้าแล้วเลือก action ที่ต้องการ ประวัติบันทึกตามเวลาทำรายการ การปรับจำนวนไม่เปลี่ยนยอดขาย
-- รายงาน: รายวัน สัปดาห์ เดือน แยกเงินรับสุทธิจากกำไรที่บันทึก; ไม่หักค่าซื้อสต๊อกซ้ำ กำไรไม่รวมการตีราคาสินค้าเสียหายหรือภาษี
-- แชร์: Native Web Share API ส่ง plain text เท่านั้น เลือกแอปจากมือถือ ไม่มีการสร้างภาพหรือคัดลอกอัตโนมัติ หากไม่รองรับจะแจ้งเตือน
-- สำรอง: JSON version 2 มีสต๊อกและประวัติ รองรับ import version 1; CSV สำหรับยอดขาย/รายจ่าย ไม่ใช่ backup ครบถ้วน
+## Central wallet
+- From Today, tap the wallet and set actual cash on hand across both shops, excluding stock already owned. Existing sales/expenses are NOT applied retroactively. Subsequent additions, deletions and edits to sales/expense records change the wallet by the actual difference, even for backdated entries. All recorded sales are treated as received cash, all recorded expenses as cash paid; no cash/transfer/credit split. If adjusting old records that were already included in the opening cash count, reconcile cash afterwards.
+- Receive stock: check paid to record cash out; new product opening stock has a separate optional checkbox for a new paid purchase. Opening stock for old items is not automatically a cash expense. Unknown price cannot create a paid purchase expense; enter the actual cash expense separately if needed. Do not record the same payment twice.
+- Example: start cash 1,000, buy 40 items at 20 = 800, cash 200, stock at cost 800, total assets 1,000. Sell 3 for 100, cash 300, stock at cost 740, total 1,040, increase 40 before other costs.
+- Add/withdraw capital changes cash but is excluded from capital growth. Reconcile to actual cash via wallet history; unexplained differences affect capital growth. Negative calculated cash is allowed to flag missing entries. Wallet log shows transaction deltas and adjustments.
+- Capital growth = cash + known inventory at cost - opening assets - net owner contributions. It is not formal accounting profit, and may differ from sales profit because of stock adjustment, missing records, unrecorded liabilities, etc. If any stock quantity or cost is unknown, total asset/growth is unavailable; if opening assets were incomplete, set a new baseline after all quantities/costs become known. Non-stock items on hand are not included. Existing sales profit report is unchanged.
 
-## ข้อจำกัด
-ข้อมูลอยู่ใน IndexedDB เครื่องเดิม ไม่มี sync หรือ backend; ใช้ทีละแท็บเพื่อหลีกเลี่ยงการเขียนทับจากหลายแท็บ; สำรองสม่ำเสมอ. ราคาทุนที่ไม่ทราบยังคงไม่ทราบจนสต๊อกเดิมหมดแล้วรับเข้าด้วยทุนที่ทราบ. ไม่มีระบบบัญชีเต็มรูปแบบหรือการย้อนคำนวณต้นทุนตามวันที่ย้อนหลัง. หมวดหมู่เพิ่มได้ แต่ยังไม่มีลบ/เปลี่ยนชื่อ. รายจ่ายที่เชื่อมการซื้อเป็นการบันทึกเงินจ่ายแยกจากสต๊อก การลบรายจ่ายไม่ลบของที่รับเข้า. ทดสอบ syntax และ logic หลักด้วย Node; ยังไม่ได้ทดสอบ browser/iOS/Android หรือ Messenger จริง.
-
-## V1.8.1 — รีเฟรชแอป
-- ปุ่มรีเฟรชข้างชื่อร้าน ใช้ได้ทุกหน้ารวมถึง PWA แบบ standalone
-- เมื่อออนไลน์จะพยายามตรวจสอบ Service Worker รุ่นใหม่ก่อนโหลดหน้าอีกครั้ง หากออฟไลน์หรือเช็กไม่สำเร็จจะโหลดรุ่นที่เก็บไว้
-- ไม่ลบ IndexedDB, localStorage หรือข้อมูลสินค้า ไม่ใช่ปุ่มล้างข้อมูล
-- หากกำลังบันทึกหรือเปิดฟอร์มอยู่ ให้ทำรายการให้เสร็จก่อน
-- รีเฟรชแล้วกลับหน้าหลักตามพฤติกรรมเดิม ไม่เก็บตัวกรองชั่วคราว
-- อัปเดตครั้งแรกจาก V1.8 อาจต้องปิดและเปิด PWA ใหม่ขณะออนไลน์เพื่อให้ Service Worker ใหม่ทำงาน
-- ยังไม่ได้ทดสอบบนมือถือจริง
-
-## V1.8.3 — Compact & Accessible UI
-- ลดขนาดหัวข้อและปุ่ม ใช้ rem เพื่อรองรับการตั้งค่าขนาดตัวอักษรของผู้ใช้
-- ข้อความยาวขึ้นบรรทัดใหม่ ไม่ตัดด้วย ellipsis ในปุ่มขายด่วน
-- ปุ่มและรายการยืดหยุ่นตามพื้นที่ คงพื้นที่กดอย่างน้อย 44px สำหรับปุ่มหลัก
-- ใช้ CSS ภายในแอปแทน Tailwind CDN ที่ไม่จำเป็นต่อหน้าจอเดิม
-- ไม่เปลี่ยนฐานข้อมูลหรือ Business Logic; cache v183
-- ทดสอบบนมือถือจริงโดยเฉพาะขนาดอักษรใหญ่และการเปิดแบบ PWA ก่อนใช้งาน
-
-## V1.8.4 — ขายไม่ตัดสต๊อก
-- หน้าวันนี้มีปุ่มขายไม่ตัดสต๊อก และเปิดได้จากฟอร์มบันทึกขายด้วย
-- กรอกชื่อ จำนวน ราคาต่อชิ้นหรือราคารวม โดยไม่สร้างสินค้าในคลัง
-- ต้นทุนรวมและหมายเหตุเป็นตัวเลือก หากไม่ระบุทุน รายงานกำไรจะยังไม่ครบ
-- แก้ไข ลบ และขายซ้ำได้โดยไม่เปลี่ยนสต๊อก รวมยอดขายในรายงานเดิมและ Backup JSON
-- ไม่เปลี่ยน schema หรือชื่อฐานข้อมูล; สำรองข้อมูลก่อนแทนไฟล์เดิมแล้วกดรีเฟรช
-- ยังไม่ได้ทดสอบบนมือถือจริง; ตะกร้าขายหลายสินค้ายังใช้สินค้าในคลังเท่านั้น
-
-## V1.8.5 — Adaptive Theme
-- ตั้งค่า > การแสดงผล: ตามมือถือ (ค่าเริ่มต้น), สว่าง, มืด; จดจำใน LocalStorage ของเครื่อง
-- ใช้ prefers-color-scheme และติดตามการเปลี่ยนแปลงของระบบ; สีของฟอร์มและ theme-color ปรับตามธีม
-- รูปสินค้าไม่ถูกกลับสีด้วย CSS; ไม่เปลี่ยนฐานข้อมูลหรือการขยายตัวอักษร
-- เบราว์เซอร์/ระบบที่บังคับกลับสีระดับอุปกรณ์อาจยังแทรกแซงได้ ให้ทดสอบบนมือถือจริง
-- สำรองข้อมูลก่อนอัปเดต แล้วแทนที่ไฟล์ทั้งหมด (รวม theme.js) ที่ URL เดิม
-
-## V1.8.6 — Quick Sales
-- ขายนอกคลัง: แสดงชื่อและราคาต่อชิ้นล่าสุดจากประวัติขายนอกคลังสูงสุด 8 ชื่อ ไม่สร้างสินค้าใหม่ และไม่จำต้นทุนรวมเดิม
-- บันทึกและขายต่อ: เปิดฟอร์มใหม่ชนิดเดิมหลังบันทึกสำเร็จ พร้อมวันที่เดิม จำนวนและราคาเริ่มใหม่ ไม่ใช้ในโหมดแก้ไข
-- ราคาเหมาจากประวัติใช้ราคาต่อชิ้นเฉลี่ยที่ปัดเป็นสตางค์ ตรวจสอบราคาก่อนบันทึก
-- สำรองข้อมูลก่อนอัปเกรด ไม่มีการเปลี่ยน schema หรือธีม
+## Test status
+Node syntax checks and isolated actual-function tests passed: migration, purchase, stock separation, independent average cost, shared name, cash 1,000 → 200 → 300, capital growth 40, reversing sales, backup roundtrip. Chromium headless did not complete, so actual UI, migration from a real phone database, share and PWA update require testing before production. Use a separate test URL/browser profile, restore a COPY of the old backup, test the flows, then deploy to the original URL.
