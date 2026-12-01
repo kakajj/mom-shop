@@ -64,3 +64,10 @@ Run `node tests/check.cjs` (Node 18+). Tested real source business logic and ser
 - Sale photo is independent of product image. Tap thumbnail in transaction list to view full photo. Existing product photo remains the fallback.
 - Uses existing local JPEG compression and Blob image store; optional `saleImageId` entry property, no IndexedDB version bump. JSON backup includes `saleImage`. Cache v206.
 - Browser/device UAT required, particularly file picker/camera availability, photo persistence and backup restore.
+
+## V2.0.7 — Inventory Cleanup
+- Inventory toolbar: ลบหลายรายการ and สินค้าที่ลบ (when applicable). Eligible product cards have a separate trash button. The same searchable modal supports single/multiple selection, select all visible, and explicit confirmation; selection persists while searching.
+- Only zero stock or not-yet-counted items may be hidden. No physical deletion: optional `archived` boolean belongs to the shop inventory record, not the shared model. No IndexedDB schema version change. JSON backup retains flag and history.
+- Archived items omitted from inventory, quick sale, new sale picker/cart, and low-stock share. Restore from สินค้าที่ลบ; reversing a sale automatically restores visibility if stock becomes positive. Existing history stays editable. Reuse in another shop creates active membership.
+- Hiding does not change cash, inventory value or existing unknown-stock valuation warnings. It does not dispose of physical stock. No new dependencies; cache v207.
+- Node smoke tests include archive behavior, shop isolation, backup serialization and previous regression tests. Browser/mobile UAT remains unverified. Back up before updating; avoid downgrading to older versions which do not enforce archive visibility.
