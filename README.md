@@ -1,3 +1,16 @@
+# MomShop V2.1.0 — Everyday Experience Update
+
+Based on V2.0.10. Presentation refinement; existing storage engine and transaction handlers retained.
+
+- Single-item sales: searchable photo product picker using the existing filtered native select as its data source. Archived products are excluded for new sales; historical references remain available in edit mode. Results are initially limited to 12 with a load-more action.
+- Single-item and untracked sales: quantity stepper, direct numeric input, sticky total and save actions; cart: photo thumbnails and sticky total. Sticky actions return to normal flow on very short viewports.
+- Home: primary and secondary sale actions before central wallet; existing quick actions and reports preserved.
+- Inventory: in-stock and zero-stock filters; all original action buttons remain visible. Two-column inventory at wider viewport sizes.
+- General: date input width fixes, wrapping, modal close color, consistent spacing. No cloud sync or dedicated tablet POS in this release.
+- Existing multiple sales photo attachments, archive and restore workflows, wallet and backups retained. IndexedDB version unchanged. Service worker cache v210.
+
+Validation: Node syntax and existing business logic smoke tests passed. Chromium localhost navigation was blocked (ERR_BLOCKED_BY_ADMINISTRATOR), so actual visual layout, touch, sticky scrolling, keyboard interaction and end-to-end IndexedDB persistence remain UAT items. Back up before deployment. Use the same origin and port; do not clear browser site data.
+
 # V2.0.10 — Compact Sales Photo Preview
 
 - Sales form thumbnails: 64 × 64 CSS px, compact wrapping grid with bounded scrolling.

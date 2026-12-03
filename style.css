@@ -144,3 +144,24 @@ select[data-choice-enhanced][hidden]{display:none!important}
 .sale-photo-card{padding:4px;gap:3px;justify-items:center;align-content:start}
 .sale-photo-card img{width:64px;max-width:100%;height:64px;object-fit:contain}
 .sale-photo-card button{width:100%;min-height:44px;padding:4px 2px;white-space:normal;overflow-wrap:anywhere;line-height:1.2;font-size:.85rem}
+
+/* V2.1.0 Everyday Experience — preserve familiar controls, improve ergonomics. */
+.field,.field input,.field select,.field textarea{min-width:0;max-width:100%;box-sizing:border-box}
+.field input[type=date],.datebar input[type=date],.datebar input[type=month]{display:block;width:100%;min-width:0;max-width:100%;appearance:none;-webkit-appearance:none}
+.field input[type=date]::-webkit-date-and-time-value{text-align:left;min-width:0}
+.dialog-head button{color:var(--green)}
+#modal:has(.refined-sale)[open]{display:flex;flex-direction:column;overflow:hidden;max-height:92dvh}
+#modal:has(.refined-sale) .dialog-head{flex:none;margin-bottom:10px}
+#modal .refined-sale{min-height:0;overflow:auto;overscroll-behavior:contain;padding:3px;scroll-padding-bottom:160px}
+.refined-sale .sale-submit-actions{position:sticky;bottom:0;z-index:3;background:var(--surface,#fff);padding:10px 0 2px;border-top:1px solid var(--line);box-shadow:0 -5px 12px #18362d0b;gap:8px}
+.refined-sale .sale-submit-actions .panel,.sticky-total{margin:0;padding:8px 10px;box-shadow:none;font-weight:650;overflow-wrap:anywhere;font-size:1rem;background:var(--soft,#edf3e9);border-radius:12px;color:var(--ink)}
+.refined-sale .sale-submit-actions .btn{min-height:48px}
+.picker-trigger,.picker-option{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;border:1px solid var(--line);border-radius:12px;padding:10px;color:var(--ink);background:var(--surface,#fff);min-height:52px;font:inherit;overflow-wrap:anywhere}
+.picker-trigger>span:last-child,.picker-option>span:last-child{flex:none;font-size:.85rem;color:var(--green)}
+.picker-info{display:flex;align-items:center;gap:10px;min-width:0;flex:1}.picker-info>span{min-width:0;overflow-wrap:anywhere}.picker-info strong,.picker-info small{display:block}.picker-info .thumb{width:48px;height:48px;flex:0 0 48px;border-radius:10px}
+.picker-panel{display:grid;gap:8px;margin-top:8px;padding:8px;border:1px solid var(--line);border-radius:14px}.picker-results{display:grid;gap:6px;max-height:30dvh;overflow:auto;overscroll-behavior:contain}.picker-option[aria-pressed=true]{border-color:var(--green);background:var(--soft,#e7efe6)}
+.picker-search{margin:0!important}.stepper button{flex:none;min-width:48px;min-height:48px}.stepper input{flex:1;width:0!important}.cart-choice .picker-info{min-width:0}
+#view[data-layout=home] .actions{margin-bottom:8px}#view[data-layout=home] .sale-shortcuts{margin-bottom:12px}#view[data-layout=home] .actions .btn,#view[data-layout=home] .sale-shortcuts .btn{min-height:56px}
+.inventory-grid .stock-tile{padding:12px}.stock-tile .tile-actions{gap:7px}.filterbar{flex-wrap:wrap}.filterbar .choice-chips{min-width:0;flex:1 1 100%}.filterbar select{min-width:0;max-width:100%}
+@media(min-width:768px){.shell{max-width:760px}nav{max-width:760px}.inventory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stock-tile .tile-actions{grid-template-columns:repeat(2,minmax(0,1fr))}#modal{width:min(100%,660px)}}
+@media(max-height:500px){.refined-sale .sale-submit-actions{position:static}.picker-results{max-height:180px}}
