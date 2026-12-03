@@ -1,3 +1,9 @@
+# V2.0.9 — Compact Sales Photo Preview
+
+- Sales form thumbnails: 64 × 64 CSS px, compact wrapping grid with bounded scrolling.
+- Remove buttons retain a minimum 44px height. Full-size history gallery and stored images are unchanged.
+- No database or business logic changes. Browser/mobile visual testing pending.
+
 # MomShop V2.0.3 — Simplified Mobile UX
 
 Based on V2.0.2. No database schema or storage engine changes.
@@ -71,3 +77,9 @@ Run `node tests/check.cjs` (Node 18+). Tested real source business logic and ser
 - Archived items omitted from inventory, quick sale, new sale picker/cart, and low-stock share. Restore from สินค้าที่ลบ; reversing a sale automatically restores visibility if stock becomes positive. Existing history stays editable. Reuse in another shop creates active membership.
 - Hiding does not change cash, inventory value or existing unknown-stock valuation warnings. It does not dispose of physical stock. No new dependencies; cache v207.
 - Node smoke tests include archive behavior, shop isolation, backup serialization and previous regression tests. Browser/mobile UAT remains unverified. Back up before updating; avoid downgrading to older versions which do not enforce archive visibility.
+
+## V2.0.8 — Multiple sales photos
+- Select several files or add photos in successive selections; remove individually. All three sale forms and edit support attachments. Gallery opens from today's/history thumbnail.
+- Existing single-photo entry rows hydrate as one-element arrays. New writes use saleImageIds in existing entries store and deduplicated image blobs. No IndexedDB version change. Backups include saleImages. Do not downgrade to older versions after saving new attachments.
+- Each photo retains existing JPEG compression (900 px maximum side). No fixed count limit; available device storage is the practical limit. Back up before updating.
+- Node regression tests included; browser/mobile file picker and actual IndexedDB roundtrip require UAT.
