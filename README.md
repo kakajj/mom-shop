@@ -1,4 +1,4 @@
-# V2.0.9 — Compact Sales Photo Preview
+# V2.0.10 — Compact Sales Photo Preview
 
 - Sales form thumbnails: 64 × 64 CSS px, compact wrapping grid with bounded scrolling.
 - Remove buttons retain a minimum 44px height. Full-size history gallery and stored images are unchanged.
@@ -83,3 +83,6 @@ Run `node tests/check.cjs` (Node 18+). Tested real source business logic and ser
 - Existing single-photo entry rows hydrate as one-element arrays. New writes use saleImageIds in existing entries store and deduplicated image blobs. No IndexedDB version change. Backups include saleImages. Do not downgrade to older versions after saving new attachments.
 - Each photo retains existing JPEG compression (900 px maximum side). No fixed count limit; available device storage is the practical limit. Back up before updating.
 - Node regression tests included; browser/mobile file picker and actual IndexedDB roundtrip require UAT.
+
+## V2.0.10 — Archived sale selector hotfix
+New single-sale selector excludes archived inventory. Historical edits retain only archived products referenced by that sale. Restoring inventory makes it selectable again. No database changes.
